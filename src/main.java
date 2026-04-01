@@ -2,41 +2,61 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Book My Stay App - Use Case 3
- * Centralized Room Inventory Management
- *
- * @author Student
- * @version 3.1
+ * Book My Stay App - Use Case 4
+ * Room Search & Availability Check
  */
+
+// Abstract Room class
+abstract class Room {
+    String type;
+    double price;
+
+    Room(String type, double price) {
+        this.type = type;
+        this.price = price;
+    }
+
+    void displayDetails() {
+        System.out.println("Room Type: " + type + ", Price: " + price);
+    }
+}
+
+// Concrete Rooms
+class SingleRoom extends Room {
+    SingleRoom() {
+        super("Single Room", 1000);
+    }
+}
+
+class DoubleRoom extends Room {
+    DoubleRoom() {
+        super("Double Room", 2000);
+    }
+}
+
+class SuiteRoom extends Room {
+    SuiteRoom() {
+        super("Suite Room", 5000);
+    }
+}
 
 // Inventory Class
 class RoomInventory {
-
     private HashMap<String, Integer> inventory;
 
-    // Constructor to initialize inventory
     RoomInventory() {
         inventory = new HashMap<>();
         inventory.put("Single Room", 5);
-        inventory.put("Double Room", 3);
+        inventory.put("Double Room", 0); // unavailable
         inventory.put("Suite Room", 2);
     }
 
-    // Get availability
     int getAvailability(String roomType) {
         return inventory.getOrDefault(roomType, 0);
     }
 
-    // Update availability
-    void updateAvailability(String roomType, int count) {
-        inventory.put(roomType, count);
-    }
-
-    // Display inventory
-    void displayInventory() {
-        for (Map.Entry<String, Integer> entry : inventory.entrySet()) {
-            System.out.println(entry.getKey() + " Available: " + entry.getValue());
-        }
+    Map<String, Integer> getAllRooms() {
+        return inventory;
     }
 }
 
@@ -45,19 +65,31 @@ public class main {
     public static void main(String[] args) {
 
         System.out.println("=== Book My Stay App ===");
-        System.out.println("Hotel Booking System v3.1");
+        System.out.println("Hotel Booking System v4.0");
 
-        // Initialize inventory
+        // Room objects
+        Room single = new SingleRoom();
+        Room dbl = new DoubleRoom();
+        Room suite = new SuiteRoom();
+
+        // Inventory
         RoomInventory inventory = new RoomInventory();
 
-        // Display inventory
-        System.out.println("Current Room Availability:");
-        inventory.displayInventory();
+        System.out.println("\nAvailable Rooms:");
 
-        // Update availability
-        inventory.updateAvailability("Single Room", 4);
-
-        System.out.println("\nUpdated Room Availability:");
-        inventory.displayInventory();
+        // Search (read-only)
+        for (Map.Entry<String, Integer> entry : inventory.getAllRooms().entrySet()) {
+            if (entry.getValue() > 0) {
+                if (entry.getKey().equals("Single Room")) {
+                    single.displayDetails();
+                } else if (entry.getKey().equals("Double Room")) {
+                    dbl.displayDetails();
+                } else if (entry.getKey().equals("Suite Room")) {
+                    suite.displayDetails();
+                }
+                System.out.println("Available: " + entry.getValue());
+                System.out.println();
+            }
+        }
     }
 }
